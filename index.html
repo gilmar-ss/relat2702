@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Avaliação de Candidatos — Pesquisador em Produção Vegetal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1a2332;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* === CAPA === */
+  .cover {
+    background: linear-gradient(135deg, #0d3b6e 0%, #1a6b3a 60%, #e8821a 100%);
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .cover-logo {
+    font-size: 52px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+  .cover-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #ffd700;
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .cover h2 {
+    color: #a8d8ff;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .cover-divider {
+    width: 80px; height: 3px;
+    background: #ffd700;
+    border-radius: 2px;
+    margin: 0 auto 40px;
+  }
+  .cover-info {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .cover-info-item {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    text-align: center;
+  }
+  .cover-info-item strong {
+    display: block;
+    color: #ffd700;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .cover-meta {
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* === LAYOUT === */
+  .page {
+    background: #ffffff;
+    max-width: 210mm;
+    margin: 0 auto 20px;
+    padding: 20mm 18mm;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+    page-break-after: always;
+  }
+
+  /* === HEADER DAS PÁGINAS === */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #0d3b6e;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .page-header-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d3b6e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .page-header-sub {
+    font-size: 10px;
+    color: #888;
+    font-weight: 400;
+    display: block;
+  }
+  .page-num {
+    background: #0d3b6e;
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* === SEÇÃO SUMÁRIO EXECUTIVO === */
+  .exec-summary {
+    background: linear-gradient(135deg, #e8f4fd 0%, #f0faf0 100%);
+    border-left: 5px solid #0d3b6e;
+    border-radius: 0 10px 10px 0;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .exec-summary h3 {
+    color: #0d3b6e;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .exec-summary p {
+    color: #2c3e50;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* === CRITÉRIOS === */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .criteria-card {
+    border-radius: 10px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .criteria-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .c1 { background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-left: 4px solid #ff8c00; }
+  .c1::before { background: #ff8c00; top: -20px; right: -20px; width: 100px; height: 100px; }
+  .c2 { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-left: 4px solid #2e7d32; }
+  .c2::before { background: #2e7d32; }
+  .c3 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-left: 4px solid #0d3b6e; }
+  .c3::before { background: #0d3b6e; }
+  .c4 { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border-left: 4px solid #6a1b9a; }
+  .c4::before { background: #6a1b9a; }
+
+  .criteria-weight {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .c1 .criteria-weight { color: #e65100; }
+  .c2 .criteria-weight { color: #2e7d32; }
+  .c3 .criteria-weight { color: #0d3b6e; }
+  .c4 .criteria-weight { color: #6a1b9a; }
+
+  .criteria-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a2332;
+    margin-bottom: 4px;
+  }
+  .criteria-desc {
+    font-size: 10.5px;
+    color: #555;
+    line-height: 1.4;
+  }
+
+  /* === SEÇÃO TÍTULOS === */
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0d3b6e;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    background: #e8821a;
+    border-radius: 2px;
+  }
+
+  /* === CARDS DE CANDIDATOS === */
+  .candidate-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .candidate-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, #0d3b6e 0%, #1a5276 100%);
+  }
+  .candidate-rank {
+    background: #ffd700;
+    color: #0d3b6e;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .candidate-name {
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .candidate-score-badge {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 900;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .candidate-body {
+    padding: 14px 18px;
+    background: #fafafa;
+  }
+  .candidate-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .meta-item {
+    font-size: 11px;
+    color: #555;
+  }
+  .meta-item strong {
+    color: #1a2332;
+    font-weight: 600;
+  }
+  .candidate-summary {
+    font-size: 11.5px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: white;
+    border-radius: 6px;
+    border-left: 3px solid #0d3b6e;
+  }
+  .scores-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .score-item {
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+  }
+  .score-item .score-val {
+    font-size: 18px;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .score-item .score-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: block;
+  }
+  .s1 { background: #fff3e0; }
+  .s1 .score-val { color: #e65100; }
+  .s1 .score-label { color: #bf360c; }
+  .s2 { background: #e8f5e9; }
+  .s2 .score-val { color: #2e7d32; }
+  .s2 .score-label { color: #1b5e20; }
+  .s3 { background: #e3f2fd; }
+  .s3 .score-val { color: #0d3b6e; }
+  .s3 .score-label { color: #0a2a52; }
+  .s4 { background: #f3e5f5; }
+  .s4 .score-val { color: #6a1b9a; }
+  .s4 .score-label { color: #4a148c; }
+
+  .adherence-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .alta { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+  .media { background: #fff8e1; color: #e65100; border: 1px solid #ffcc80; }
+  .baixa { background: #fce4ec; color: #880e4f; border: 1px solid #f48fb1; }
+
+  /* === BARRA DE PROGRESSO === */
+  .progress-bar-container {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+    flex: 1;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s;
+  }
+  .bar-alta { background: linear-gradient(90deg, #2e7d32, #66bb6a); }
+  .bar-media { background: linear-gradient(90deg, #e65100, #ffa726); }
+  .bar-baixa { background: linear-gradient(90deg, #c62828, #ef5350); }
+
+  /* === TABELA DE RANKING === */
+  .ranking-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11.5px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .ranking-table thead tr {
+    background: linear-gradient(90deg, #0d3b6e, #1a5276);
+    color: white;
+  }
+  .ranking-table th {
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+  .ranking-table th:first-child { text-align: left; padding-left: 16px; }
+  .ranking-table td {
+    padding: 9px 10px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+  }
+  .ranking-table td:nth-child(3) { text-align: left; padding-left: 8px; }
+  .ranking-table tbody tr:last-child td { border-bottom: none; }
+  .ranking-table tbody tr:hover { background: #f5f9ff; }
+
+  .rank-cell {
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .rank-medal-1 { color: #d4a017; }
+  .rank-medal-2 { color: #9e9e9e; }
+  .rank-medal-3 { color: #a0522d; }
+
+  .row-alta { background: #f0fff4; }
+  .row-media { background: #fffbf0; }
+  .row-baixa { background: #fff5f7; }
+
+  .score-cell {
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .score-alta { color: #1b5e20; }
+  .score-media { color: #e65100; }
+  .score-baixa { color: #c62828; }
+
+  .mini-bar-wrap { display: flex; align-items: center; gap: 6px; min-width: 70px; }
+
+  /* === FOOTER === */
+  .page-footer {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 20px;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #aaa;
+  }
+
+  /* === HIGHLIGHT BOX === */
+  .highlight-box {
+    background: linear-gradient(135deg, #fff8e1, #fff3cd);
+    border: 1px solid #ffc107;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .highlight-box h4 {
+    color: #e65100;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .highlight-box p {
+    color: #5d4037;
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
+  .top3-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .top3-card {
+    border-radius: 10px;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .top3-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  .top1-card { background: linear-gradient(135deg, #fffde7, #fff9c4); border: 2px solid #ffd700; }
+  .top1-card::before { background: #ffd700; }
+  .top2-card { background: linear-gradient(135deg, #f5f5f5, #eeeeee); border: 2px solid #bdbdbd; }
+  .top2-card::before { background: #9e9e9e; }
+  .top3-card-inner { background: linear-gradient(135deg, #fff3e0, #ffe0b2); border: 2px solid #a0522d; }
+  .top3-card-inner::before { background: #a0522d; }
+
+  .top3-medal { font-size: 36px; margin-bottom: 6px; }
+  .top3-name { font-size: 12px; font-weight: 700; color: #1a2332; margin-bottom: 4px; line-height: 1.3; }
+  .top3-score { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .top1-card .top3-score { color: #d4a017; }
+  .top2-card .top3-score { color: #757575; }
+  .top3-card-inner .top3-score { color: #795548; }
+  .top3-inst { font-size: 10px; color: #777; }
+
+  /* === METODOLOGIA === */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .method-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px 14px;
+    border-left: 3px solid #0d3b6e;
+  }
+  .method-item h5 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0d3b6e;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .method-item p {
+    font-size: 10.5px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* === RECOMENDAÇÕES === */
+  .rec-card {
+    background: #f0fff4;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .rec-card h4 {
+    color: #1b5e20;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rec-card p {
+    color: #2d6a35;
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
+  @media print {
+    body { background: white; font-size: 11px; }
+    .cover { min-height: 297mm; }
+    .page { box-shadow: none; margin: 0; max-width: 100%; }
+    .candidate-card { page-break-inside: avoid; }
+    .ranking-table { page-break-inside: auto; }
+    .ranking-table tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== CAPA ===== -->
+<div class="cover">
+  <div class="cover-logo">🌱</div>
+  <div class="cover-badge">📋 Relatório Gerencial Confidencial</div>
+  <h1>Avaliação e Ranking<br>de Candidatos</h1>
+  <h2>Pesquisador em Produção Vegetal</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-info">
+    <div class="cover-info-item">
+      <strong>22</strong>
+      Candidatos Avaliados
+    </div>
+    <div class="cover-info-item">
+      <strong>4</strong>
+      Critérios Ponderados
+    </div>
+    <div class="cover-info-item">
+      <strong>Cruz das Almas</strong>
+      Cidade-Referência
+    </div>
+    <div class="cover-info-item">
+      <strong>Fev / 2026</strong>
+      Data de Elaboração
+    </div>
+  </div>
+  <div class="cover-meta">Embrapa Mandioca e Fruticultura • Recôncavo Baiano • Bahia</div>
+</div>
+
+<!-- ===== PÁGINA 1: SUMÁRIO EXECUTIVO & CRITÉRIOS ===== -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-header-title">Sumário Executivo e Critérios de Avaliação</span>
+      <span class="page-header-sub">Relatório de Avaliação — Pesquisador em Produção Vegetal</span>
+    </div>
+    <div class="page-num">1</div>
+  </div>
+
+  <div class="exec-summary">
+    <h3>🎯 Contexto e Objetivo</h3>
+    <p>Este relatório apresenta a análise crítica e o ranking de <strong>22 candidatos</strong> a pesquisador em Produção Vegetal, com foco na seleção do perfil mais adequado para atuação em contexto estratégico próximo à cidade de <strong>Cruz das Almas (BA)</strong>, sede da Embrapa Mandioca e Fruticultura e da Universidade Federal do Recôncavo da Bahia (UFRB). A avaliação utilizou metodologia multicritério ponderada, considerando dimensões técnicas, acadêmicas, geográficas e multidisciplinares. O candidato <strong>Franklin Damasceno Carvalho</strong> obteve a maior pontuação final (<strong>8,45/10</strong>), destacando-se como o perfil mais aderente ao conjunto de requisitos da posição.</p>
+  </div>
+
+  <div class="section-title">⚖️ Critérios e Pesos de Avaliação</div>
+
+  <div class="criteria-grid">
+    <div class="criteria-card c1">
+      <div class="criteria-weight">20%</div>
+      <div class="criteria-title">🌿 Fruticultura e Mandiocultura</div>
+      <div class="criteria-desc">Experiência prática e acadêmica em culturas frutíferas (mamão, maracujá, videira, citros, mirtilo, banana etc.) e na cultura da mandioca — espécies centrais da missão institucional da Embrapa Mandioca e Fruticultura.</div>
+    </div>
+    <div class="criteria-card c2">
+      <div class="criteria-weight">15%</div>
+      <div class="criteria-title">🎓 Formação em Produção Vegetal</div>
+      <div class="criteria-desc">Titulação acadêmica (Graduação, Mestrado e Doutorado) com ênfase em Produção Vegetal, Fitotecnia, Melhoramento Genético, Fitossanidade ou áreas correlatas, incluindo experiências internacionais (sanduíche, pós-doc).</div>
+    </div>
+    <div class="criteria-card c3">
+      <div class="criteria-weight">30%</div>
+      <div class="criteria-title">📍 Proximidade com Cruz das Almas</div>
+      <div class="criteria-desc">Vínculo atual ou histórico com Cruz das Almas (BA), Recôncavo Baiano, Bahia, UFRB, Embrapa Mandioca e Fruticultura ou regiões Nordeste próximas. Maior peso por impactar logística de fixação e integração local.</div>
+    </div>
+    <div class="criteria-card c4">
+      <div class="criteria-weight">35%</div>
+      <div class="criteria-title">🔬 Experiência Multidisciplinar</div>
+      <div class="criteria-desc">Versatilidade em Pesquisa, Negócios, Mercados, Transferência de Tecnologia e Tecnologia da Informação. Inclui vivências corporativas, gestão de projetos, inovação, inteligência de mercado, patentes, TI e extensão rural.</div>
+    </div>
+  </div>
+
+  <div class="section-title">🏆 Pódio — Top 3 Candidatos</div>
+  <div class="top3-grid">
+    <div class="top3-card top1-card">
+      <div class="top3-medal">🥇</div>
+      <div class="top3-name">Franklin Damasceno Carvalho</div>
+      <div class="top3-score">8,45</div>
+      <div class="top3-inst">Embrapa Mandioca e Fruticultura<br>Cruz das Almas, BA</div>
+    </div>
+    <div class="top3-card top2-card">
+      <div class="top3-medal">🥈</div>
+      <div class="top3-name">Aline Pinto dos Santos</div>
+      <div class="top3-score">7,45</div>
+      <div class="top3-inst">Bayer Corporation<br>Alumni UFRB (Cruz das Almas)</div>
+    </div>
+    <div class="top3-card top3-card-inner">
+      <div class="top3-medal">🥉</div>
+      <div class="top3-name">Carlos Roberto Silva de Oliveira</div>
+      <div class="top3-score">7,35</div>
+      <div class="top3-inst">CETEP — Juazeiro/Uauá, BA<br>Doutorado UFRPE</div>
+    </div>
+  </div>
+
+  <div class="method-grid">
+    <div class="method-item">
+      <h5>📊 Escala de Pontuação</h5>
+      <p>Cada critério recebe nota de <strong>0 a 10</strong>. A nota final é calculada pela fórmula ponderada: <strong>NF = C1×0,20 + C2×0,15 + C3×0,30 + C4×0,35</strong>. Máximo teórico: 10,0.</p>
+    </div>
+    <div class="method-item">
+      <h5>🎖️ Classificação de Aderência</h5>
+      <p><strong>Alta:</strong> NF ≥ 6,5 | <strong>Média:</strong> 4,5 ≤ NF &lt; 6,5 | <strong>Baixa:</strong> NF &lt; 4,5. Baseada na análise integral dos CVs Lattes e fontes complementares.</p>
+    </div>
+    <div class="method-item">
+      <h5>📁 Fonte de Dados</h5>
+      <p>Currículos Lattes (CNPq) fornecidos em formato PDF. Análise via extração automatizada e revisão crítica humana de cada documento.</p>
+    </div>
+    <div class="method-item">
+      <h5>📍 Critério Geográfico</h5>
+      <p>Residência/vínculo atual em Cruz das Almas = 10,0. Bahia = 8,0. Nordeste adjacente = 5–7. Sudeste/Centro-Oeste = 2–3. Extremo Sul = 1–2.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Relatório Gerencial Confidencial — Avaliação de Candidatos — Pesquisador em Produção Vegetal</span>
+    <span>Página 1 | Fevereiro 2026</span>
+  </div>
+</div>
+
+<!-- ===== PÁGINA 2-4: PERFIS CANDIDATOS TOP 11 ===== -->
+
+<!-- CANDIDATOS 1-5: ADERÊNCIA ALTA -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-header-title">Perfis dos Candidatos — Aderência ALTA (Posições 1 a 5)</span>
+      <span class="page-header-sub">Nota Final ≥ 6,5 | Candidatos com maior alinhamento ao perfil da vaga</span>
+    </div>
+    <div class="page-num">2</div>
+  </div>
+
+  <!-- CANDIDATO 1 -->
+  <div class="candidate-card">
+    <div class="candidate-header">
+      <div class="candidate-rank">1</div>
+      <div class="candidate-name">Franklin Damasceno Carvalho</div>
+      <div><span class="adherence-badge alta">⭐ Aderência ALTA</span></div>
+      <div class="candidate-score-badge">8,45</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Ciências Agrárias (UFRB, 2023)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Pesquisador — Embrapa Mandioca e Fruticultura, Cruz das Almas/BA</div>
+        <div class="meta-item"><strong>Lattes:</strong> cnpq.br/0747087821777872</div>
+        <div class="meta-item"><strong>Localização:</strong> Cruz das Almas — BA 🗺️</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Candidato com o mais alto alinhamento à vaga. Atualmente pesquisador bolsista (DTI) na Embrapa Mandioca e Fruticultura, exatamente em Cruz das Almas. Seu doutorado na UFRB abordou fitopatologia do mamoeiro, com vínculo também na UESB (Graduação). Atua em P&D com maracujazeiro (resistência à fusariose e virose), mamão e mandioca — espécies-missão da Embrapa local. Possui formação em Geotecnologia Agrícola e atuação em transferência de tecnologia, além de pesquisas em comunidades quilombolas (desenvolvimento rural). Única limitação identificada: menor expressão em TI avançado e negócios/mercados.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">9</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">10</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 2 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #1a5276, #2e7d32);">
+      <div class="candidate-rank">2</div>
+      <div class="candidate-name">Aline Pinto dos Santos</div>
+      <div><span class="adherence-badge alta">⭐ Aderência ALTA</span></div>
+      <div class="candidate-score-badge">7,45</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dra. Produção Vegetal (UESC, 2023)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Pesquisadora Associada — Bayer Corporation</div>
+        <div class="meta-item"><strong>Lattes:</strong> cnpq.br/0575278560409710</div>
+        <div class="meta-item"><strong>Localização:</strong> Alumni UFRB — Cruz das Almas/BA 🗺️</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Engenheira Florestal graduada pela própria UFRB (Cruz das Almas), com histórico completo de formação na Bahia (UFRB, UESC-Ilhéus, Santo Amaro). Pesquisadora na multinacional Bayer com expertise em biotecnologia vegetal: desenvolveu o cultivar ornamental de Passiflora 'Lamepiana' (registro MAPA 57809) e atua em melhoramento genético de soja. Forte perfil multidisciplinar integrando mercado corporativo, biotecnologia, gestão de projetos de cruzamento e introgressão de traits em soja. Raízes e rede de contatos consolidados na Bahia favorecem retorno e integração. Limitação: menor experiência em mandiocultura e atualmente fora do Nordeste.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">7</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">8</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 3 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #4a148c, #1a5276);">
+      <div class="candidate-rank">3</div>
+      <div class="candidate-name">Carlos Roberto Silva de Oliveira</div>
+      <div><span class="adherence-badge alta">⭐ Aderência ALTA</span></div>
+      <div class="candidate-score-badge">7,35</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Melhoramento Genético (UFRPE, 2024)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Professor CETEP — Juazeiro/Uauá/Canudos (BA)</div>
+        <div class="meta-item"><strong>Lattes:</strong> cnpq.br/7775316145770910</div>
+        <div class="meta-item"><strong>Localização:</strong> Juazeiro — BA 🗺️</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Atua ativamente na Bahia como professor em cursos técnicos em Juazeiro, Uauá e Canudos desde 2017. Seu mestrado focou em melhoramento de clones de mandioca para tolerância ao déficit hídrico (UNIVASF), e seu doutorado abordou melhoramento de porta-enxertos de videira com período sanduíche no INRAE (França). Possui expertise em melhoramento genético com biologia molecular (CRISPR/Cas9), bioinformática (GenAlEx, PerlPrimer) e extensão rural hortícola. Formação complementar em Marketing (2025) e Docência Profissional. É um candidato tecnicamente robusto, geograficamente inserido na Bahia, com crescente perfil multidisciplinar.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">8</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">7</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 4 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #1b5e20, #0d3b6e);">
+      <div class="candidate-rank">4</div>
+      <div class="candidate-name">Marlon Jocimar Rodrigues da Silva</div>
+      <div><span class="adherence-badge alta">⭐ Aderência ALTA</span></div>
+      <div class="candidate-score-badge">7,15</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Agronomia/Horticultura (UNESP, 2018)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Auditor Fiscal Federal Agropecuário — MAPA</div>
+        <div class="meta-item"><strong>Lattes:</strong> cnpq.br/4054769701284353</div>
+        <div class="meta-item"><strong>Localização:</strong> Juazeiro/BA (origem) | Petrolina/PE (recente) 🗺️</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Graduado em Agronomia pela UNEB (Juazeiro/BA), com trajetória acadêmica de excelência: Mestrado, Doutorado e Pós-Doutorado na UNESP/FCA em Botucatu, onde também lecionou no PPG de Horticultura. Publicou 36 artigos científicos, com pesquisas em viticultura (uvas Vitis vinifera e híbridas, sucos, vinhos), além de cacau, banana, goiaba e citros. Trabalhou como extensionista SENAR no Programa AgroNordeste em Senhor do Bonfim/BA e como Fiscal Agropecuário da ADAGRO em Petrolina/PE. Perfil que une sólida produção científica com experiência institucional (MAPA) e raízes geográficas na Bahia.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">7</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">7</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 5 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #e65100, #0d3b6e);">
+      <div class="candidate-rank">5</div>
+      <div class="candidate-name">Renato Lima Dantas</div>
+      <div><span class="adherence-badge alta">⭐ Aderência ALTA</span></div>
+      <div class="candidate-score-badge">6,85</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Agronomia + Pós-Doc C&T Alimentos (UFPB, 2017)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Coordenador do Curso de Agronomia — FACENE, João Pessoa/PB</div>
+        <div class="meta-item"><strong>Lattes:</strong> cnpq.br/3733124992560617</div>
+        <div class="meta-item"><strong>Localização:</strong> João Pessoa — PB | Nordeste 🗺️</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Doutor em Agronomia com Doutorado Sanduíche na Texas A&M University (EUA) e Pós-Doutorado em C&T de Alimentos (UFPB). Coordenador de curso e pesquisador em fruticultura tropical (cajá, mangaba, jabuticaba, umbu — Projeto NATIFRUTA), pós-colheita, PANCs e revitalização de citricultura e abacaxicultura no Nordeste. Lecionou Informática na Graduação. Aprovado em 2º lugar no concurso da UFOB/BA (Barra/BA), o que indica disposição de migração para a Bahia. Conexões com BNB e SEBRAE em extensão rural/transferência de tecnologia. Candidato Nordestino com perfil voltado para frutas nativas e pós-colheita.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">7</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">6</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Relatório Gerencial — Avaliação de Candidatos — Pesquisador em Produção Vegetal</span>
+    <span>Página 2 | Fevereiro 2026</span>
+  </div>
+</div>
+
+<!-- ===== PÁGINA 3: CANDIDATOS 6-11 (ADERÊNCIA MÉDIA) ===== -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-header-title">Perfis dos Candidatos — Aderência MÉDIA (Posições 6 a 11)</span>
+      <span class="page-header-sub">Nota Final entre 5,0 e 6,49 | Candidatos com alinhamento parcial ao perfil</span>
+    </div>
+    <div class="page-num">3</div>
+  </div>
+
+  <!-- CANDIDATO 6 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #e65100, #bf360c);">
+      <div class="candidate-rank" style="background:#fff3e0;color:#e65100;">6</div>
+      <div class="candidate-name">Felipe Augusto Alves Brige</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">6,05</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Produção Vegetal/Mel. Genético (UnB, 2023)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Prof. ICESP | Produtor Café Chácara Passárgada | CREA-DF</div>
+        <div class="meta-item"><strong>Localização:</strong> Distrito Federal — DF</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Perfil altamente multidisciplinar — ponto forte (C4=9). Doutor pela UnB em melhoramento de café Conilon, Professor universitário, conselheiro do CREA-DF, coordenador da Câmara Setorial do Café (C-CAFÉ/DF), membro da Federação Agropecuária do DF (FAPE-DF), produtor rural (Chácara Passárgada), vencedor do 1º Prêmio Café do Cerrado Central (2025) e classificador/degustador de café habilitado pelo MAPA. Experiência robusta em negócios, mercados e transferência de tecnologia. A limitação é a pouca experiência em fruticultura tropical/mandiocultura e a distância de Cruz das Almas.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">4</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">3</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">9</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 7 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #6a1b9a, #4a0080);">
+      <div class="candidate-rank" style="background:#f3e5f5;color:#6a1b9a;">7</div>
+      <div class="candidate-name">Thiago Alberto Ortiz</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,95</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Fitotecnia (UEL, 2017) + Pós-Doc ISA Lisboa (2025)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Professor Titular A — UNIPAR (Umuarama, PR)</div>
+        <div class="meta-item"><strong>Localização:</strong> Umuarama — PR</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Formação acadêmica de excelência (C2=9): PhD UEL, Doutorado Sanduíche Wageningen University (Holanda) e Pós-Doutorado ISA Lisboa (Portugal). Pesquisa em pitaya (fisiologia de frutos), tomate, sementes e bioplásticos de mandioca. Certificado em Value Creation Wheel (Nova SBE, Portugal) para inovação de modelos de negócio. Publicações em Campo & Negócios (difusão tecnológica). Trabalha com SeedMetrics (IA aplicada a sementes). Perfil versátil e internacionalizado. Limitações: localizado no Paraná (longe de Cruz das Almas) e pouca experiência direta em fruticultura tropical/mandiocultura no Nordeste.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">6</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">9</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">2</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">8</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 8 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #0d3b6e, #1a6b3a);">
+      <div class="candidate-rank" style="background:#e8f4fd;color:#0d3b6e;">8</div>
+      <div class="candidate-name">Pedro Henrique Assis Sousa</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,75</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Fitotecnia (UFLA, 2024)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Extensionista Agropecuário — EMATER-MG</div>
+        <div class="meta-item"><strong>Localização:</strong> Minas Gerais — MG</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Doutor em Fitotecnia pela UFLA (2024) com expertise em cafeicultura (armazenamento, fermentação, qualidade de bebida) e fruticultura de clima temperado (amora-preta, framboesa, morango, caqui, figueira, nespereira). Atual extensionista da EMATER-MG. Representa o Programa Certifica Minas - Café. Habilitado em certificação de crédito agrícola (ASSBAN/BACEN). Estagiou no Grupo São Martinho S/A (agronegócio sucroenergético). Possui capacidade tanto em pesquisa quanto em extensão e mercado. Limitação principal: localização em MG, sem vínculos com Cruz das Almas/Bahia.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">6</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">3</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 9 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #1565c0, #6a1b9a);">
+      <div class="candidate-rank" style="background:#e3f2fd;color:#1565c0;">9</div>
+      <div class="candidate-name">Washington Benevenuto de Lima</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,65</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Engenharia Agrícola (UFCG, 2023)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Perito Federal Territorial — INCRA (Campina Grande, PB)</div>
+        <div class="meta-item"><strong>Localização:</strong> Campina Grande — PB | Nordeste</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Especialista em palma forrageira (Opuntia spp.), inovação agroalimentar e produção sustentável no Semiárido. Detentor de patentes (INPI) para produtos de cactáceas (picles, massas). Publicação com linhagem de mamona UFRB 222, evidenciando conexão com a UFRB. Formação em Geoprocessamento e cursos em R/Data Science e drones. Experiência com políticas públicas (PAA, PNAE) e como responsável técnico de associação rural. Localização no Nordeste (PB) favorece proximidade relativa. Limitação: foco mais voltado ao Semiárido e palma, com menor experiência em fruticultura tropical e mandiocultura convencional.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">4</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">6</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">5</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 10 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #2e7d32, #1a5276);">
+      <div class="candidate-rank" style="background:#e8f5e9;color:#2e7d32;">10</div>
+      <div class="candidate-name">Juliano Quarteroli Silva</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,60</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Fitotecnia (ESALQ/USP, 2012)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Especialista Agropecuário — SAA/CATI Regional Limeira, SP</div>
+        <div class="meta-item"><strong>Localização:</strong> Limeira — SP</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Formação acadêmica de excelência (UFRRJ → IAC → ESALQ/USP). Pesquisador e extensionista da CATI/SAA-SP com décadas de experiência em seringueira (Hevea brasiliensis), citricultura (Projeto Citrus SP Sustentável) e fruticultura geral. Lecionou citricultura e fruticultura (CPP AGRO). Participou do IRRDB (Malásia) e projetos FAPESP. Conselheiro nos Conselhos Municipal de Meio Ambiente e Desenvolvimento Rural de Limeira. Especialista Socioeconômico em crédito rural (PRONAF/ABC). Perfil altamente experiente em transferência de tecnologia e extensão rural. Limitação: baseado em SP, sem vínculos com Cruz das Almas.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">6</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">9</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">2</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">7</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATO 11 -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #00695c, #1a5276);">
+      <div class="candidate-rank" style="background:#e0f2f1;color:#00695c;">11</div>
+      <div class="candidate-name">Gustavo dos Santos Cotrim</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,55</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> MSc Agronomia (UNESP); Graduado em Agronomia, Bio. e Ciência Comp.</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Docente UNICESUMAR | Doutorando Bioinformática UTFPR</div>
+        <div class="meta-item"><strong>Localização:</strong> Paraná / São Paulo</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Candidato com perfil multidisciplinar excepcional (C4=10) — o mais versátil da seleção em TI e dados. Atuou como Cientista de Dados na TCS (multinacional indiana) e Gerente de Projetos na Vale S.A. Possui graduações em Agronomia, Ciências Biológicas e Ciência da Computação, MBA Data Science/IA (USP) e doutorado em Bioinformática em andamento (UTFPR). Revisor ad hoc de 23 periódicos. Docente de IA, ML e Engenharia de Software. Destaca-se como o melhor candidato para projetos de agro-digital, big data e transferência tecnológica de base computacional. Limitações críticas: ausência de experiência em fruticultura/mandiocultura e localização distante de Cruz das Almas.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">2</span><span class="score-label">Frutic./Mand. (20%)</span></div>
+        <div class="score-item s2"><span class="score-val">7</span><span class="score-label">Form. Prod. Veg. (15%)</span></div>
+        <div class="score-item s3"><span class="score-val">2</span><span class="score-label">Proximidade (30%)</span></div>
+        <div class="score-item s4"><span class="score-val">10</span><span class="score-label">Multidisciplinar (35%)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Relatório Gerencial — Avaliação de Candidatos — Pesquisador em Produção Vegetal</span>
+    <span>Página 3 | Fevereiro 2026</span>
+  </div>
+</div>
+
+<!-- ===== PÁGINA 4: CANDIDATOS 12-22 ===== -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-header-title">Perfis dos Candidatos — Aderência MÉDIA e BAIXA (Posições 12 a 22)</span>
+      <span class="page-header-sub">Candidatos com alinhamento parcial ou limitado ao perfil da vaga</span>
+    </div>
+    <div class="page-num">4</div>
+  </div>
+
+  <!-- Candidatos 12-22 em cards compactos -->
+
+  <!-- 12 - Helton -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #558b2f, #1a5276);">
+      <div class="candidate-rank" style="background:#f1f8e9;color:#558b2f;">12</div>
+      <div class="candidate-name">Helton de Souza Silva</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,50</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Agronomia (UFPB, 2023)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Eng. Agrônomo concursado — UFPB/CCA (Areia, PB)</div>
+        <div class="meta-item"><strong>Localização:</strong> Areia / João Pessoa — PB | Nordeste</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> PhD em goiabeira irrigada com água salina, experiência em manga, mamão e romã. Projetos de extensão ATER em fruticultura e manejo de solo. Revisor de periódicos internacionais (Scientia Horticulturae). Localizado no Nordeste (PB), mas sem vínculos diretos com Cruz das Almas. Perfil técnico sólido, porém com menor expressão em negócios/TI.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">6</span><span class="score-label">Frutic./Mand.</span></div>
+        <div class="score-item s2"><span class="score-val">7</span><span class="score-label">Form. P.V.</span></div>
+        <div class="score-item s3"><span class="score-val">5</span><span class="score-label">Proximidade</span></div>
+        <div class="score-item s4"><span class="score-val">5</span><span class="score-label">Multidisc.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 - Mariana -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #0277bd, #1b5e20);">
+      <div class="candidate-rank" style="background:#e1f5fe;color:#0277bd;">13</div>
+      <div class="candidate-name">Mariana Aguiar Silva</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,35</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dra. Produção Vegetal (UFG, 2023)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Professora — UNA Catalão (GO) + Ânima (BA poles)</div>
+        <div class="meta-item"><strong>Localização:</strong> Catalão — GO (polos em BA via Ages)</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Pesquisas com frutíferas nativas (propagação), uva BRS Vitória (Tucano-BA) e soja/arroz. Professora nacional via Ânima com gestão pedagógica (GUC). Coordena alunos em polos na Bahia (Paripiranga, Tucano). Participou da Olimpíada de Empreendedorismo. Formação em Goiás, sem vínculos diretos com Cruz das Almas.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">5</span><span class="score-label">Frutic./Mand.</span></div>
+        <div class="score-item s2"><span class="score-val">7</span><span class="score-label">Form. P.V.</span></div>
+        <div class="score-item s3"><span class="score-val">4</span><span class="score-label">Proximidade</span></div>
+        <div class="score-item s4"><span class="score-val">6</span><span class="score-label">Multidisc.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14 - Gabriel -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #37474f, #1a5276);">
+      <div class="candidate-rank" style="background:#eceff1;color:#37474f;">14</div>
+      <div class="candidate-name">Gabriel Soares Miranda</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,25</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dr. Agronomia (UnB, 2024)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Pesquisador/Doutorando — UnB (DF)</div>
+        <div class="meta-item"><strong>Localização:</strong> Distrito Federal — DF</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Especialista em maracujazeiro (melhoramento genético — mestrado) e mirtilo em regiões tropicais (doutorado). Organizou o I Curso Internacional do Mirtileiro (2021). Bom perfil em fruticultura, mas focado em DF/regiões tropicais. Experiência limitada em negócios/TI/mercados. Distante de Cruz das Almas.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">7</span><span class="score-label">Frutic./Mand.</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. P.V.</span></div>
+        <div class="score-item s3"><span class="score-val">3</span><span class="score-label">Proximidade</span></div>
+        <div class="score-item s4"><span class="score-val">5</span><span class="score-label">Multidisc.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15 - Flávia -->
+  <div class="candidate-card">
+    <div class="candidate-header" style="background: linear-gradient(90deg, #ad1457, #0d3b6e);">
+      <div class="candidate-rank" style="background:#fce4ec;color:#ad1457;">15</div>
+      <div class="candidate-name">Flávia Constantino Meirelles</div>
+      <div><span class="adherence-badge media">📊 Aderência MÉDIA</span></div>
+      <div class="candidate-score-badge">5,00</div>
+    </div>
+    <div class="candidate-body">
+      <div class="candidate-meta">
+        <div class="meta-item"><strong>Formação:</strong> Dra. Produção Vegetal (UNESP, 2021)</div>
+        <div class="meta-item"><strong>Vínculo Atual:</strong> Supervisora de Desenvolvimento de Mercado — TIMAC Agro</div>
+        <div class="meta-item"><strong>Localização:</strong> São Paulo — SP</div>
+      </div>
+      <div class="candidate-summary">
+        <strong>📝 Resumo Analítico:</strong> Perfil forte em mercado e negócios (TIMAC Agro), R programming (Johns Hopkins), estatística multivariada. Publicações em Scientific Reports e Crop Science. Especialista em cereais (arroz, milho, feijão). Sem experiência em fruticultura/mandiocultura e sem vínculos com o Nordeste. Melhor fit para posições em insumos/agronegócio corporativo do que em pesquisa frutícola regional.
+      </div>
+      <div class="scores-row">
+        <div class="score-item s1"><span class="score-val">2</span><span class="score-label">Frutic./Mand.</span></div>
+        <div class="score-item s2"><span class="score-val">8</span><span class="score-label">Form. P.V.</span></div>
+        <div class="score-item s3"><span class="score-val">2</span><span class="score-label">Proximidade</span></div>
+        <div class="score-item s4"><span class="score-val">8</span><span class="score-label">Multidisc.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16-22: Aderência BAIXA — formato ultra-compacto -->
+  <div class="section-title" style="margin-top:18px;">⚠️ Candidatos com Aderência BAIXA (Posições 16 a 22)</div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">16º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">4,70</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Fabricio Moreira Sobreira</div>
+      <div style="font-size:10.5px;color:#555;">Dr. Fitotecnia (UFV, 2014). Docente IFC Araquari/SC. Banana, olericultura, cafeicultura. Patente de algoritmo de calagem. Distante geograficamente. Sem experiência em fruticultura tropical baiana.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=4</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=8</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=2</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=6</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">17º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">4,60</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Ricardo Meneses Sayd</div>
+      <div style="font-size:10.5px;color:#555;">Dr. Melhoramento de Plantas (UnB, 2018). Docente ICESP/DF. Cevada e girassol. Ex-Coordenador de Programas Regionais MAPA (AgroNordeste). Lecionou Informática. Sem experiência em fruticultura tropical.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=2</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=8</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=3</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=6</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">18º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">4,55</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Jandeilson Pereira dos Santos</div>
+      <div style="font-size:10.5px;color:#555;">Dr. Fitotecnia (UFLA, 2024). Analista de Meio Ambiente SEMA-MT. Plantas medicinais, girassol, mamão. Cursos em Deep Learning e Gestão do Agronegócio. Localizado em MT, muito distante de Cruz das Almas.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=4</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=7</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=2</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=6</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">19º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">4,30</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Fabrício Silva Coelho</div>
+      <div style="font-size:10.5px;color:#555;">Dr. Fitotecnia (UFV, 2011). Docente UFLA/MG. Gerente de Pesquisa na British American Tobacco (BAT/Souza Cruz). Drones RGB+NIR. Nutrição Mineral. Sem fruticultura/mandiocultura. Sem vínculos com Nordeste.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=1</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=7</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=2</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=7</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">20º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">4,00</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Manoel Afonso Assunção Serra</div>
+      <div style="font-size:10.5px;color:#555;">MSc em andamento (ESALQ/USP). Bacharelando. Consultor BOVIPLAN. Coordenador X Encontro Nacional da Soja. Marca registrada (Serra Ovos). Presidente ESALQ Jr Consultoria. Sem PhD. Sem fruticultura/mandiocultura. Focado em grandes culturas.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=1</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=5</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=2</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=7</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">21º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">3,95</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Luiz Gustavo Moretti de Souza</div>
+      <div style="font-size:10.5px;color:#555;">Dr. Agricultura (UNESP, 2020) + Pós-Doc CNPq. Microbiologia do Solo, FBN, soja. Doutorado Sanduíche NIOO/KNAW (Holanda). Sem experiência em fruticultura/mandiocultura. Localizado em Botucatu/SP. Sem vínculos com o Nordeste.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=2</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=8</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=2</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=5</span>
+      </div>
+    </div>
+
+    <div style="border:1px solid #f8bbd0;border-radius:10px;padding:12px 14px;background:#fff5f7; grid-column: span 2;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:800;color:#c62828;font-size:16px;">22º</span>
+        <span class="adherence-badge baixa">Baixa</span>
+        <span style="font-weight:900;color:#c62828;font-size:15px;">3,10</span>
+      </div>
+      <div style="font-weight:700;font-size:12px;color:#1a2332;margin-bottom:4px;">Leandro Barbosa Pimenta</div>
+      <div style="font-size:10.5px;color:#555;">Dr. Fitossanidade (UFG, 2023). Pesquisador Embrapa Arroz e Feijão (Santo Antônio de Goiás/GO). Foco em arroz (irrigação, nutrição nitrogenada, microrganismos benéficos). Sem experiência em fruticultura ou mandiocultura. Sem vínculos com Cruz das Almas/Bahia. Formação exclusivamente em Goiás (UEG, IF Goiano, UFG).</div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        <span style="font-size:10px;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;">C1=1</span>
+        <span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:8px;font-weight:700;">C2=6</span>
+        <span style="font-size:10px;background:#e3f2fd;color:#0d3b6e;padding:2px 6px;border-radius:8px;font-weight:700;">C3=2</span>
+        <span style="font-size:10px;background:#f3e5f5;color:#6a1b9a;padding:2px 6px;border-radius:8px;font-weight:700;">C4=4</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>Relatório Gerencial — Avaliação de Candidatos — Pesquisador em Produção Vegetal</span>
+    <span>Página 4 | Fevereiro 2026</span>
+  </div>
+</div>
+
+<!-- ===== PÁGINA 5: TABELA DE RANKING FINAL ===== -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-header-title">🏆 Ranking Final — Tabela Consolidada dos 22 Candidatos</span>
+      <span class="page-header-sub">Nota Final Ponderada: NF = C1(20%) + C2(15%) + C3(30%) + C4(35%)</span>
+    </div>
+    <div class="page-num">5</div>
+  </div>
+
+  <table class="ranking-table">
+    <thead>
+      <tr>
+        <th style="width:40px; text-align:center;">Pos.</th>
+        <th style="width:18px;"></th>
+        <th style="text-align:left;">Candidato</th>
+        <th>C1<br><span style="font-weight:400;font-size:8px;">Frutic./Mand.</span><br><span style="font-weight:400;font-size:8px;">20%</span></th>
+        <th>C2<br><span style="font-weight:400;font-size:8px;">Form. P.V.</span><br><span style="font-weight:400;font-size:8px;">15%</span></th>
+        <th>C3<br><span style="font-weight:400;font-size:8px;">Proximidade</span><br><span style="font-weight:400;font-size:8px;">30%</span></th>
+        <th>C4<br><span style="font-weight:400;font-size:8px;">Multidisc.</span><br><span style="font-weight:400;font-size:8px;">35%</span></th>
+        <th>Nota Final</th>
+        <th>Aderência</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-alta">
+        <td><span class="rank-cell rank-medal-1">1º</span></td>
+        <td>🥇</td>
+        <td><strong>Franklin Damasceno Carvalho</strong><br><span style="font-size:9px;color:#666;">Dr. Ciências Agrárias — UFRB | Embrapa Mandioca e Fruticultura, Cruz das Almas/BA</span></td>
+        <td>9</td><td>8</td><td><strong>10</strong></td><td>7</td>
+        <td class="score-cell score-alta">8,45</td>
+        <td><span class="adherence-badge alta">⭐ ALTA</span></td>
+      </tr>
+      <tr class="row-alta">
+        <td><span class="rank-cell rank-medal-2">2º</span></td>
+        <td>🥈</td>
+        <td><strong>Aline Pinto dos Santos</strong><br><span style="font-size:9px;color:#666;">Dra. Produção Vegetal — UESC | Bayer Corp. | Alumni UFRB Cruz das Almas</span></td>
+        <td>7</td><td>8</td><td>8</td><td>7</td>
+        <td class="score-cell score-alta">7,45</td>
+        <td><span class="adherence-badge alta">⭐ ALTA</span></td>
+      </tr>
+      <tr class="row-alta">
+        <td><span class="rank-cell rank-medal-3">3º</span></td>
+        <td>🥉</td>
+        <td><strong>Carlos Roberto Silva de Oliveira</strong><br><span style="font-size:9px;color:#666;">Dr. Melhoramento Genético — UFRPE | Prof. CETEP, Juazeiro/BA</span></td>
+        <td>8</td><td>8</td><td>7</td><td>7</td>
+        <td class="score-cell score-alta">7,35</td>
+        <td><span class="adherence-badge alta">⭐ ALTA</span></td>
+      </tr>
+      <tr class="row-alta">
+        <td><span class="rank-cell">4º</span></td>
+        <td>🎖️</td>
+        <td><strong>Marlon Jocimar Rodrigues da Silva</strong><br><span style="font-size:9px;color:#666;">Dr. Agronomia/Horticultura — UNESP | Auditor MAPA | Alumni UNEB Juazeiro/BA</span></td>
+        <td>7</td><td>8</td><td>7</td><td>7</td>
+        <td class="score-cell score-alta">7,15</td>
+        <td><span class="adherence-badge alta">⭐ ALTA</span></td>
+      </tr>
+      <tr class="row-alta">
+        <td><span class="rank-cell">5º</span></td>
+        <td>🎖️</td>
+        <td><strong>Renato Lima Dantas</strong><br><span style="font-size:9px;color:#666;">Dr. Agronomia + Pós-Doc — UFPB | Coord. Agronomia FACENE, João Pessoa/PB</span></td>
+        <td>7</td><td>8</td><td>6</td><td>7</td>
+        <td class="score-cell score-alta">6,85</td>
+        <td><span class="adherence-badge alta">⭐ ALTA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">6º</span></td>
+        <td>📊</td>
+        <td><strong>Felipe Augusto Alves Brige</strong><br><span style="font-size:9px;color:#666;">Dr. Produção Vegetal — UnB | Prof. ICESP | Produtor Café | CREA-DF</span></td>
+        <td>4</td><td>8</td><td>3</td><td><strong>9</strong></td>
+        <td class="score-cell score-media">6,05</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">7º</span></td>
+        <td>📊</td>
+        <td><strong>Thiago Alberto Ortiz</strong><br><span style="font-size:9px;color:#666;">Dr. Fitotecnia — UEL | Pós-Doc ISA Lisboa | Prof. UNIPAR, Umuarama/PR</span></td>
+        <td>6</td><td><strong>9</strong></td><td>2</td><td>8</td>
+        <td class="score-cell score-media">5,95</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">8º</span></td>
+        <td>📊</td>
+        <td><strong>Pedro Henrique Assis Sousa</strong><br><span style="font-size:9px;color:#666;">Dr. Fitotecnia — UFLA | Extensionista EMATER-MG | Certifica Minas Café</span></td>
+        <td>6</td><td>8</td><td>3</td><td>7</td>
+        <td class="score-cell score-media">5,75</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">9º</span></td>
+        <td>📊</td>
+        <td><strong>Washington Benevenuto de Lima</strong><br><span style="font-size:9px;color:#666;">Dr. Engenharia Agrícola — UFCG | Perito INCRA | Pesquisador INSA, Campina Grande/PB</span></td>
+        <td>4</td><td>6</td><td>5</td><td>7</td>
+        <td class="score-cell score-media">5,65</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">10º</span></td>
+        <td>📊</td>
+        <td><strong>Juliano Quarteroli Silva</strong><br><span style="font-size:9px;color:#666;">Dr. Fitotecnia — ESALQ/USP | Especialista CATI/SAA-SP | Limeira/SP</span></td>
+        <td>6</td><td><strong>9</strong></td><td>2</td><td>7</td>
+        <td class="score-cell score-media">5,60</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">11º</span></td>
+        <td>📊</td>
+        <td><strong>Gustavo dos Santos Cotrim</strong><br><span style="font-size:9px;color:#666;">MSc Agronomia (UNESP) | Ci. Computação | TCS + Vale S.A. | Dout. Bioinformática UTFPR</span></td>
+        <td>2</td><td>7</td><td>2</td><td><strong>10</strong></td>
+        <td class="score-cell score-media">5,55</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">12º</span></td>
+        <td>📊</td>
+        <td><strong>Helton de Souza Silva</strong><br><span style="font-size:9px;color:#666;">Dr. Agronomia — UFPB | Eng. Agrônomo UFPB-CCA | Areia/PB</span></td>
+        <td>6</td><td>7</td><td>5</td><td>5</td>
+        <td class="score-cell score-media">5,50</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">13º</span></td>
+        <td>📊</td>
+        <td><strong>Mariana Aguiar Silva</strong><br><span style="font-size:9px;color:#666;">Dra. Produção Vegetal — UFG | Prof. UNA Catalão/GO (Ânima)</span></td>
+        <td>5</td><td>7</td><td>4</td><td>6</td>
+        <td class="score-cell score-media">5,35</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">14º</span></td>
+        <td>📊</td>
+        <td><strong>Gabriel Soares Miranda</strong><br><span style="font-size:9px;color:#666;">Dr. Agronomia — UnB (2024) | Maracujá e Mirtilo | Brasília/DF</span></td>
+        <td>7</td><td>8</td><td>3</td><td>5</td>
+        <td class="score-cell score-media">5,25</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-media">
+        <td><span class="rank-cell">15º</span></td>
+        <td>📊</td>
+        <td><strong>Flávia Constantino Meirelles</strong><br><span style="font-size:9px;color:#666;">Dra. Produção Vegetal — UNESP | Supervisora Mercado TIMAC Agro | SP</span></td>
+        <td>2</td><td>8</td><td>2</td><td>8</td>
+        <td class="score-cell score-media">5,00</td>
+        <td><span class="adherence-badge media">📊 MÉDIA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">16º</span></td>
+        <td>⚠️</td>
+        <td><strong>Fabricio Moreira Sobreira</strong><br><span style="font-size:9px;color:#666;">Dr. Fitotecnia — UFV | Docente IFC Araquari/SC | Banana, olericultura, café</span></td>
+        <td>4</td><td>8</td><td>2</td><td>6</td>
+        <td class="score-cell score-baixa">4,70</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">17º</span></td>
+        <td>⚠️</td>
+        <td><strong>Ricardo Meneses Sayd</strong><br><span style="font-size:9px;color:#666;">Dr. Melhoramento — UnB | Docente ICESP/DF | Ex-MAPA AgroNordeste</span></td>
+        <td>2</td><td>8</td><td>3</td><td>6</td>
+        <td class="score-cell score-baixa">4,60</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">18º</span></td>
+        <td>⚠️</td>
+        <td><strong>Jandeilson Pereira dos Santos</strong><br><span style="font-size:9px;color:#666;">Dr. Fitotecnia — UFLA | Analista Meio Ambiente SEMA-MT | Cuiabá/MT</span></td>
+        <td>4</td><td>7</td><td>2</td><td>6</td>
+        <td class="score-cell score-baixa">4,55</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">19º</span></td>
+        <td>⚠️</td>
+        <td><strong>Fabrício Silva Coelho</strong><br><span style="font-size:9px;color:#666;">Dr. Fitotecnia — UFV | Docente UFLA | Ex-Gerente Pesquisa BAT/Souza Cruz</span></td>
+        <td>1</td><td>7</td><td>2</td><td>7</td>
+        <td class="score-cell score-baixa">4,30</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">20º</span></td>
+        <td>⚠️</td>
+        <td><strong>Manoel Afonso Assunção Serra</strong><br><span style="font-size:9px;color:#666;">MSc em andamento Fitotecnia — ESALQ/USP | Consultor BOVIPLAN | Piracicaba/SP</span></td>
+        <td>1</td><td>5</td><td>2</td><td>7</td>
+        <td class="score-cell score-baixa">4,00</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">21º</span></td>
+        <td>⚠️</td>
+        <td><strong>Luiz Gustavo Moretti de Souza</strong><br><span style="font-size:9px;color:#666;">Dr. Agricultura — UNESP | Pós-Doc CNPq | Microbiologia Solo | Botucatu/SP</span></td>
+        <td>2</td><td>8</td><td>2</td><td>5</td>
+        <td class="score-cell score-baixa">3,95</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+      <tr class="row-baixa">
+        <td><span class="rank-cell">22º</span></td>
+        <td>⚠️</td>
+        <td><strong>Leandro Barbosa Pimenta</strong><br><span style="font-size:9px;color:#666;">Dr. Fitossanidade — UFG | Pesquisador Embrapa Arroz e Feijão | Santo Antônio de Goiás/GO</span></td>
+        <td>1</td><td>6</td><td>2</td><td>4</td>
+        <td class="score-cell score-baixa">3,10</td>
+        <td><span class="adherence-badge baixa">⚠️ BAIXA</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+    <div style="background:#f0fff4;border:1px solid #c8e6c9;border-radius:8px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:900;color:#1b5e20;">5</div>
+      <div style="font-size:11px;color:#2d6a35;font-weight:600;">Candidatos com<br>Aderência ALTA (≥ 6,5)</div>
+    </div>
+    <div style="background:#fff8e1;border:1px solid #ffcc80;border-radius:8px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:900;color:#e65100;">10</div>
+      <div style="font-size:11px;color:#bf360c;font-weight:600;">Candidatos com<br>Aderência MÉDIA (4,5–6,49)</div>
+    </div>
+    <div style="background:#fce4ec;border:1px solid #f48fb1;border-radius:8px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:900;color:#880e4f;">7</div>
+      <div style="font-size:11px;color:#880e4f;font-weight:600;">Candidatos com<br>Aderência BAIXA (&lt; 4,5)</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Relatório Gerencial — Avaliação de Candidatos — Pesquisador em Produção Vegetal</span>
+    <span>Página 5 | Fevereiro 2026</span>
+  </div>
+</div>
+
+<!-- ===== PÁGINA 6: RECOMENDAÇÕES E CONSIDERAÇÕES FINAIS ===== -->
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-header-title">Recomendações Estratégicas e Considerações Finais</span>
+      <span class="page-header-sub">Análise qualitativa complementar para a tomada de decisão</span>
+    </div>
+    <div class="page-num">6</div>
+  </div>
+
+  <div class="section-title">💡 Recomendações por Cenário de Contratação</div>
+
+  <div class="rec-card">
+    <h4>🏆 1ª RECOMENDAÇÃO — Melhor Fit Global: Franklin Damasceno Carvalho (8,45)</h4>
+    <p>É o candidato que reúne com maior equilíbrio todos os quatro critérios. Além de já estar fisicamente em Cruz das Almas trabalhando na Embrapa Mandioca e Fruticultura, possui doutorado pela UFRB e domínio técnico em mamão, maracujá e mandioca — as culturas centrais da instituição. A contratação implicaria menor curva de adaptação e integração, menor custo de relocação e aproveitamento de network local já constituído. <strong>Recomendação: primeira escolha para qualquer modalidade de pesquisa presencial em Cruz das Almas.</strong></p>
+  </div>
+
+  <div class="rec-card">
+    <h4>🥈 2ª RECOMENDAÇÃO — Melhor Fit Estratégico (Corporativo + Raízes BA): Aline Pinto dos Santos (7,45)</h4>
+    <p>Formada pela UFRB (Cruz das Almas), com sólida trajetória no mercado corporativo (Bayer), registro de cultivar (MAPA), doutorado na UESC/Ilhéus e experiência em biotecnologia vegetal e biossegurança. Representa o candidato com maior potencial de trazer conexões entre pesquisa básica, biotecnologia e mercado. <strong>Recomendação: escolha estratégica para posições que exijam interface entre P&D e setor privado/biotecnologia.</strong></p>
+  </div>
+
+  <div class="rec-card">
+    <h4>🥉 3ª RECOMENDAÇÃO — Melhor Fit Regional (Nordeste Ativo): Carlos Roberto Silva de Oliveira (7,35)</h4>
+    <p>Única opção com vínculos ativos e presença física contínua na Bahia (docente CETEP em Juazeiro/Uauá/Canudos). Dominíca em melhoramento de mandioca (Mestrado) e viticultura (Doutorado/INRAE-França). Perfil jovem, crescente, com formação internacional e boa inserção regional no Nordeste. <strong>Recomendação: escolha primária quando se valoriza presença física imediata na Bahia com formação técnica em mandiocultura.</strong></p>
+  </div>
+
+  <div class="highlight-box">
+    <h4>⚡ Candidato Diferenciado para Projetos de Agro-Digital e Inovação</h4>
+    <p><strong>Gustavo dos Santos Cotrim</strong> (11º geral, 5,55) se destaca como o candidato com maior capacidade em Tecnologia da Informação, Inteligência Artificial e Ciência de Dados aplicada à Agronomia (C4=10). Ex-cientista de dados da TCS e ex-gerente de projetos da Vale S.A., com doutorado em Bioinformática em andamento na UTFPR. Caso a instituição tenha interesse em estruturar projetos de <em>Digital Agriculture</em>, <em>Precision Farming</em> ou análise de dados de larga escala, este candidato seria o mais adequado para liderar estas frentes, mesmo que sua pontuação global seja limitada pela ausência de vínculos com Cruz das Almas e experiência em fruticultura tradicional.</p>
+  </div>
+
+  <div class="section-title">📊 Análise Cruzada dos Critérios</div>
+
+  <div class="method-grid">
+    <div class="method-item">
+      <h5>🌿 Fruticultura e Mandiocultura — Panorama</h5>
+      <p>Apenas <strong>4 candidatos</strong> obtiveram nota ≥ 8 neste critério: Franklin (9), Carlos Roberto (8), e ambos exploram espécies frutíferas tropicais e mandioca diretamente. A maioria dos candidatos tem experiência em fruticultura de clima temperado (café, morango, mirtilo) ou em grandes culturas (soja, milho), sem conexão com as culturas-missão da Embrapa Mandioca e Fruticultura.</p>
+    </div>
+    <div class="method-item">
+      <h5>🎓 Formação — Alto Nível Geral</h5>
+      <p>O grupo demonstra alto nível de titulação. <strong>19 dos 22 candidatos</strong> possuem título de Doutor. Destacam-se pela excelência das instituições: ESALQ/USP (Thiago Ortiz, Juliano Quarteroli), UnB (Felipe Brige, Gabriel Miranda, Ricardo Sayd), UFLA/UFV (vários candidatos) e experiências internacionais (Wageningen, ISA Lisboa, Texas A&M, INRAE-França).</p>
+    </div>
+    <div class="method-item">
+      <h5>📍 Proximidade — Fator Decisivo</h5>
+      <p>Com peso de 30%, a proximidade geográfica foi o critério mais diferenciador. Apenas <strong>Franklin Damasceno</strong> (Cruz das Almas/BA, nota 10) e <strong>Carlos Roberto</strong> (Juazeiro/BA, nota 7) estão fisicamente na Bahia no momento atual. <strong>Aline Pinto dos Santos</strong> (nota 8) possui fortes raízes históricas em Cruz das Almas pela UFRB. O restante dos candidatos está em SP, MG, PR, GO, DF ou PB/PE, com impacto significativo no ranking.</p>
+    </div>
+    <div class="method-item">
+      <h5>🔬 Multidisciplinaridade — Diferencial Competitivo</h5>
+      <p>O critério de maior peso (35%) evidencia candidatos únicos: <strong>Gustavo Cotrim</strong> (TCS/Vale/IA, nota 10), <strong>Felipe Brige</strong> (CREA/FAPE/Produtor/Classificador de Café, nota 9) e <strong>Thiago Ortiz</strong> (VCW Portugal/Wageningen/SeedMetrics, nota 8) lideram nesta dimensão. Porém, sua distância geográfica e limitada experiência em fruticultura tropical reduziram as notas finais.</p>
+    </div>
+  </div>
+
+  <div class="section-title">📌 Considerações Finais e Próximos Passos</div>
+
+  <div style="background:#f8f9fa;border-radius:10px;padding:18px 22px;">
+    <p style="margin-bottom:10px;font-size:12px;line-height:1.7;color:#333;">
+      A análise dos 22 currículos revelou um campo heterogêneo, com candidatos de perfis complementares: alguns com forte vínculo geográfico-institucional com o Nordeste/Bahia, outros com excelência técnica em áreas específicas (viticultura, bioinformática, mercado), e um número restrito que combina os quatro critérios de forma equilibrada.
+    </p>
+    <p style="margin-bottom:10px;font-size:12px;line-height:1.7;color:#333;">
+      A recomendação é que a seleção final priorize entrevistas com os <strong>5 candidatos de Aderência ALTA</strong> (Franklin, Aline, Carlos Roberto, Marlon, Renato), considerando avaliações complementares de:
+    </p>
+    <ul style="font-size:11.5px;color:#444;padding-left:20px;line-height:1.8;margin-bottom:10px;">
+      <li>Disponibilidade de relocação e/ou atuação presencial em Cruz das Almas</li>
+      <li>Interesse na missão institucional da Embrapa Mandioca e Fruticultura</li>
+      <li>Capacidade de captação de recursos (CNPQ, FAPESB, FINEP, projetos internacionais)</li>
+      <li>Habilidades de comunicação técnica e transferência de tecnologia para agricultores</li>
+      <li>Projetos de pesquisa prioritários alinhados ao Plano Diretor da Embrapa</li>
+    </ul>
+    <p style="font-size:11.5px;color:#666;font-style:italic;">
+      * Este relatório é baseado exclusivamente nas informações disponíveis nos currículos Lattes fornecidos. Recomenda-se a validação das informações mais recentes diretamente com os candidatos durante o processo seletivo.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <span>Relatório Gerencial Confidencial — Avaliação de Candidatos — Pesquisador em Produção Vegetal | Fevereiro 2026</span>
+    <span>Página 6 | Elaborado por IA Genspark</span>
+  </div>
+</div>
+
+</body>
+</html>
